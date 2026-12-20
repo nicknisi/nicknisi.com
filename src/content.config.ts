@@ -81,6 +81,7 @@ const jobs = defineCollection({
 		endDate: z.optional(z.string().date()),
 		highlights: z.array(z.string()),
 		remote: z.optional(z.boolean()),
+		hidden: z.optional(z.boolean()),
 		image: z.optional(z.string()),
 	}),
 });

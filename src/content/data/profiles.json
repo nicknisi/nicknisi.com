@@ -27,10 +27,9 @@
 	},
 	{
 		"id": "twitter",
-		"network": "Twitter",
+		"network": "X",
 		"username": "nicknisi",
-		"url": "https://twitter.com/nicknisi",
-		"hidden": true
+		"url": "https://x.com/nicknisi"
 	},
 	{
 		"id": "instagram",

@@ -40,4 +40,12 @@ assert.match(workshops, /\$10k-\$15k/);
 assert.match(workshops, /\$25k-\$35k/);
 assert.match(workshops, /Two slots per year/);
 for (const legacy of ['ai-engineering', 'ai-native-engineer']) assert.match(page(legacy), /href="\/workshops"/);
+
+const resume = main('resume');
+assert.ok(resume.indexOf('WorkOS') !== -1 && resume.indexOf('Meta') !== -1, 'Missing WorkOS or Meta on /resume');
+assert.ok(resume.indexOf('WorkOS') < resume.indexOf('Meta'), 'Expected WorkOS before Meta on /resume');
+assert.doesNotMatch(resume, /Pollenware|4022161612/);
+
+const now = main('now');
+assert.doesNotMatch(now, /Cincinatti|September 19, 2025/);
 console.log(`Checked ${projects.length} projects, ${appearances.length} appearances, and workshop entry points.`);
