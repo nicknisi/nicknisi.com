@@ -3,14 +3,13 @@
 	"meta": {
 		"version": "8.0.0",
 		"canonical": "https://nicknisi.com/resume.json",
-		"lastModified": "2023-12-28"
+		"lastModified": "2026-12-20"
 	},
 	"basics": {
 		"name": "Nick Nisi",
 		"label": "Engineering Manager · DX / AI",
 		"image": "resume/nicknisi.jpg",
 		"email": "nick@nisi.org",
-		"phone": "+14022161612",
 		"url": "https://nicknisi.com",
 		"summary": "Staff engineer and engineering manager building internal harnesses, tools, and workflows for AI-native developer experience. Long-time TypeScript advocate, technical educator, conference organizer, and community builder.",
 		"location": {

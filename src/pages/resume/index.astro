@@ -12,7 +12,9 @@ import '@/styles/base.css';
 const projects = (await getCollection('projects', project => project.data.promote)).map(project => project.data) ?? [];
 const appearances =
 	(await getCollection('appearances', appearance => appearance.data.promote)).map(appearance => appearance.data) ?? [];
-const jobs = (await getCollection('jobs')).map(job => job.data) ?? [];
+const jobs = (await getCollection('jobs', job => !job.data.hidden))
+	.map(job => job.data)
+	.sort((a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime());
 const profiles = (await getCollection('profiles', profile => !profile.data.hidden)).map(profile => profile.data) ?? [];
 
 function dateToYear(date: string) {
@@ -51,10 +53,6 @@ function getVideoThumbnail(videoId: string) {
 								<Icon name="mdi:envelope-outline" class="mr-1 inline-block size-4" />
 								<a href={'mailto:' + data.basics.email}>{data.basics.email}</a>
 							</div>
-							<div>
-								<Icon name="ic:round-phone-iphone" class="mr-1 inline-block size-4" />
-								<a href={'tel:' + data.basics.phone}>{data.basics.phone}</a>
-							</div>
 						</div>
 						<div class="flex pt-2 print:hidden">
 							<div>
@@ -64,13 +62,6 @@ function getVideoThumbnail(videoId: string) {
 									aria-label="Email Nick"
 								>
 									<Icon name="mdi:envelope-outline" class="mr-1 inline-block size-4 border-0" />
-								</a>
-								<a
-									class="mr-2 inline-grid size-11 place-items-center rounded-md border border-line text-ink-soft hover:border-purple-500 hover:text-ink"
-									href={'tel:' + data.basics.phone}
-									aria-label="Call Nick"
-								>
-									<Icon name="ic:round-phone-iphone" class="mr-1 inline-block size-4 border-0" />
 								</a>
 							</div>
 							<div>
