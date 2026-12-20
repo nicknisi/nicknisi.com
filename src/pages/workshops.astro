@@ -1,110 +1,129 @@
 ---
-import BaseLayout from '@/layouts/Base.astro';
-import { getAsset } from '@/utils/image.js';
-import { Image } from 'astro:assets';
-import { Icon } from 'astro-icon/components';
+import Base from '@/layouts/Base.astro';
+import metadata from '@/data/metadata.json';
 
-const hero = await getAsset('posts/2026-aie-europe-workshop.jpg');
-const talk = await getAsset('posts/nick-presenting-workos-claude-skills.jpg');
-const zackPhoto = await getAsset('workshop-crew/zack-proser.jpg');
-const nickPhoto = await getAsset('workshop-crew/nick-nisi.jpg');
-const cannariatoPhoto = await getAsset('workshop-crew/nick-cannariato.jpg');
-const bookingUrl = 'https://cal.com/nicknisi/meet';
-const principles = [
-	{ icon: 'mdi:account-group-outline', title: 'Mixed-skill, on purpose', body: 'Engineers, leaders, operations, and curious teammates work in small pods. Expertise moves around the room instead of staying on stage.' },
-	{ icon: 'mdi:keyboard-outline', title: 'The keyboard rotates', body: 'People build, watch, and build again. The session is designed to make trying something new feel safe, not performative.' },
-	{ icon: 'mdi:source-branch', title: 'Your work becomes the material', body: 'Teams use their own workflows, codebases, docs, and constraints. The goal is useful practice that can continue on Monday.' },
-];
-const arc = [
-	{ title: 'Calibrate', body: 'Create a shared language for where the organization is today and what meaningful adoption looks like.' },
-	{ title: 'Cross the bridge', body: 'Move from chatting with AI to directing tools that can produce, inspect, and revise real work.' },
-	{ title: 'Ship together', body: 'Each pod tackles a workflow from its own job, with practitioners embedded where the work gets stuck.' },
-	{ title: 'Make it repeatable', body: 'Turn what worked into reusable skills, conventions, and internal champions who can carry it forward.' },
+const inquiry = (subject: string) => `mailto:${metadata.author.email}?subject=${encodeURIComponent(subject)}`;
+const agenda = [
+	['Pick a change', 'Bring a pull request that took too many rounds of review. Which part did you have to check by hand? What did the agent miss?'],
+	['Swap keyboards', 'Work in small groups with a mix of experience. One person drives, another watches for assumptions, and then you switch. Everyone gets a turn.'],
+	['Make it fail', 'Write a check for the behavior you care about. Run it before the fix, then again after. If it passes both times, what did it actually prove?'],
+	['Try it again', 'Hand the check and the instructions to another group. See if they can use them without you in the room. Revise whatever tripped them up.'],
 ];
 ---
 
-<BaseLayout title="Hands-on AI workshops" description="Hands-on Claude and AI-native developer experience workshops with Nick Nisi and a crew of practitioners who ship with these tools every day." headerImage="/ai-engineering-og.png" fullWidth>
-	<section data-surface="workshops" class="mx-auto max-w-7xl px-5 pt-10 md:px-8 md:pt-16">
-		<div class="grid items-end gap-12 lg:grid-cols-[1.08fr_.92fr] lg:gap-20">
+<Base title="Hands-on AI workshops" description="Work through a real code review with Nick Nisi. Hands-on workshops for engineering teams and technical advisory for founders." headerImage="/ai-engineering-og.png" fullWidth>
+	<div class="wrap">
+		<section class="grid items-center gap-10 py-12 md:grid-cols-[1.16fr_1fr] md:gap-16 md:py-20">
 			<div>
-				<h1 class="max-w-[10ch] text-[clamp(4.7rem,9vw,9rem)] leading-[.82] tracking-[-.045em]">Make AI how your team works.</h1>
-				<p class="mt-8 max-w-[52ch] text-xl leading-relaxed text-ink-soft">Hands-on workshops for organizations moving from scattered experiments to shared, repeatable practice. You bring the real work. We build alongside your team.</p>
-				<div class="mt-8 flex flex-wrap gap-3">
-					<a href={bookingUrl} class="btn btn-primary" target="_blank" rel="noopener">Book through the shared crew →</a>
-					<a href="#how-it-runs" class="btn btn-ghost">See how it runs</a>
+				<h1 class="text-[clamp(3rem,6vw,5rem)] leading-[1.05] tracking-[-.055em]">Your agent says it’s done. <span class="text-accent">Is it?</span></h1>
+				<p class="mt-6 max-w-[48ch] text-xl text-ink-soft">Pick a pull request your team didn’t trust. We’ll work through it together and write the check you wished you’d had before you opened the diff.</p>
+				<div class="mt-7 flex flex-wrap gap-3">
+					<a href="#sprints" class="btn btn-primary">Team workshops ↓</a>
+					<a href="#advisory" class="btn">Advisory for founders</a>
 				</div>
-				<p class="mt-4 text-sm text-ink-faint">Booking opens my calendar — I’ll loop in the right crew.</p>
+				<p class="mt-5 text-sm text-ink-soft">Independent inquiries go directly to me through <a class="text-link" href="#business">{metadata.business}</a>.</p>
 			</div>
-			<div class="relative overflow-hidden rounded-xl border border-line bg-card shadow-soft">
-				<Image src={hero} alt="Nick Nisi teaching an AI engineering workshop in London" width={1200} height={900} quality="max" class="aspect-[4/3] w-full object-cover" />
-				<div class="grid grid-cols-3 border-t border-line bg-card text-center">
-					<div class="p-4"><span class="evidence-label">Format</span><strong class="mt-1 block">Hands-on</strong></div>
-					<div class="border-x border-line p-4"><span class="evidence-label">Crew</span><strong class="mt-1 block">1–3 practitioners</strong></div>
-					<div class="p-4"><span class="evidence-label">Shape</span><strong class="mt-1 block">½–2 days</strong></div>
+			<aside class="rounded-lg bg-slate-900 p-7 text-white md:p-9">
+				<p class="text-sm font-bold text-blue-200">Try a workshop exercise</p>
+				<h2 class="mt-5 text-3xl">“I fixed the signup form.”</h2>
+				<p class="mt-4 text-slate-200">The form should reject blank names. The agent checked an empty string.</p>
+				<pre class="my-5 overflow-x-auto border-y border-slate-600 py-4 text-sm">name = ""     ✓ Rejected</pre>
+				<p>What if someone just hits the space bar?</p>
+				<div id="exercise-result" aria-live="polite">
+					<p class="mt-4">A length check accepts <code class="whitespace-pre">"   "</code>. That’s still a blank name.</p>
+					<p class="mt-4"><code>name.trim().length</code> is zero for both inputs. Keep both cases in the test suite.</p>
 				</div>
-			</div>
-		</div>
-	</section>
+				<button id="exercise-step" type="button" hidden class="mt-4 min-h-11 cursor-pointer font-bold text-blue-200 underline">Test three spaces →</button>
+			</aside>
+		</section>
+		<nav class="flex flex-wrap gap-x-7 gap-y-3 border-y border-line py-5 font-bold text-accent" aria-label="Workshop sections">
+			<a href="#sprints">Team workshops</a>
+			<a href="#how-it-runs">How it runs</a>
+			<a href="#advisory">Advisory</a>
+			<a href="#business">For procurement</a>
+		</nav>
 
-	<section class="mx-auto max-w-7xl px-5 py-24 md:px-8">
-		<div class="grid gap-12 lg:grid-cols-[.68fr_1.32fr] lg:gap-24">
-			<h2 class="max-w-[9ch] text-5xl md:text-7xl">Adoption is a practice problem.</h2>
-			<div class="space-y-6 text-xl leading-relaxed text-ink-soft">
-				<p>The tools may already be licensed. A few people may already be moving quickly. But the organization still has to cross the gap from “AI is something some engineers do” to “this is how work happens here.”</p>
-				<p>A lecture does not close that gap. A room of peers shipping something together—with experienced practitioners close enough to unblock the awkward moments—can.</p>
+		<section class="split" id="sprints">
+			<div>
+				<h2 class="section-title">Work with your team.</h2>
+				<p>Tell me about your team, your tools, and where the last review got stuck. We can discuss scope, timing, and fees before you commit. No private code needed.</p>
+				<a href={inquiry('Team workshop inquiry')} class="btn btn-primary mt-6">Ask about a workshop →</a>
 			</div>
-		</div>
-	</section>
-
-	<section id="how-it-runs" class="border-y border-line bg-paper-2">
-		<div class="mx-auto max-w-7xl px-5 py-24 md:px-8">
-			<h2 class="max-w-[12ch] text-5xl md:text-7xl">Workshop-shaped, not classroom-shaped.</h2>
-			<div class="mt-12 grid border-y border-line md:grid-cols-3">
-				{principles.map((item) => <article class="border-b border-line py-8 md:border-r md:border-b-0 md:px-8 md:first:pl-0 md:last:border-r-0 md:last:pr-0"><Icon name={item.icon} class="h-7 w-7 text-teal-500" /><h3 class="mt-10">{item.title}</h3><p class="mt-3 leading-relaxed text-ink-soft">{item.body}</p></article>)}
+			<div>
+				<h3>One day together</h3>
+				<p>Bring a recurring task and an example you’re allowed to share. We’ll compare how people approach it, then turn what works into a team convention and a check you can run again.</p>
+				<h3 class="mt-8 border-t border-line pt-8">A deeper sprint</h3>
+				<p>For a bigger review bottleneck, we can scope two weeks with one team on one repo. Look at recent rework, try a different workflow on real tickets, and put useful checks in CI. Then compare what changed and what didn’t.</p>
 			</div>
-			<div class="mt-16 grid gap-px overflow-hidden border-y border-line bg-line md:grid-cols-4">
-				{arc.map((step,index) => <article class="bg-paper-2 py-8 pr-7 md:px-7"><span class="evidence-label">Phase {String(index+1).padStart(2,'0')}</span><h3 class="mt-3">{step.title}</h3><p class="mt-3 text-sm leading-relaxed text-ink-soft">{step.body}</p></article>)}
+		</section>
+
+		<section id="how-it-runs" class="split">
+			<div>
+				<h2 class="section-title">The keyboard rotates.</h2>
+				<p>It’s easy to watch someone use a tool for an hour and think, “Yeah, that makes sense.” Then you get back to your desk.</p>
+				<p>That’s why we use your team’s workflows, docs, and constraints. The goal is something you’ll actually use on Monday.</p>
 			</div>
-		</div>
-	</section>
+			<ol class="list-decimal space-y-7 pl-5 marker:font-bold marker:text-accent">
+				{agenda.map(([title, detail]) => <li class="pl-2"><h3>{title}</h3><p>{detail}</p></li>)}
+			</ol>
+		</section>
 
-	<section class="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:px-8 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-20">
-		<div class="overflow-hidden rounded-xl border border-line"><Image src={talk} alt="Nick Nisi presenting Claude Skills at a WorkOS company onsite in San Francisco" width={1200} height={900} quality="max" class="aspect-[4/3] w-full object-cover" /></div>
-		<div>
-			<h2 class="text-5xl md:text-7xl">I’m still doing the work.</h2>
-			<p class="mt-6 text-lg leading-relaxed text-ink-soft">I lead DX / AI work at WorkOS and build the internal systems other teams use. The workshop translates daily practice into something a whole room can try, question, and carry forward.</p>
-			<ul class="mt-8 space-y-4 border-t border-line pt-6 text-ink-soft">
-				<li class="flex gap-4"><span class="evidence-label mt-1">01</span><span>Staff engineer and AI practitioner</span></li>
-				<li class="flex gap-4"><span class="evidence-label mt-1">02</span><span>EM · DX / AI · WorkOS</span></li>
-				<li class="flex gap-4"><span class="evidence-label mt-1">03</span><span>Co-instructor at AI Engineer New York and London</span></li>
-				<li class="flex gap-4"><span class="evidence-label mt-1">04</span><span>Long-time JavaScript, tooling, and community voice</span></li>
-			</ul>
-		</div>
-	</section>
-
-	<section class="border-y border-line bg-purple-950 text-white">
-		<div class="mx-auto max-w-7xl px-5 py-24 md:px-8">
-			<h2 class="max-w-[11ch] text-5xl text-white md:text-7xl">Three practitioners. One shipping crew.</h2>
-			<div class="mt-12 grid gap-10 md:grid-cols-3">
-				<article>
-					<Image src={nickPhoto} alt="Nick Nisi" width={661} height={616} class="aspect-square w-full rounded-lg object-cover" />
-					<span class="mt-5 block font-mono text-xs tracking-wider text-teal-300 uppercase">DX / AI · WorkOS</span><h3 class="mt-3 text-white">Nick Nisi</h3><p class="mt-3 text-white/70">Staff engineer and engineering manager building AI-native developer systems and teaching the practices behind them.</p>
-				</article>
-				<article>
-					<Image src={zackPhoto} alt="Zack Proser" width={400} height={400} class="aspect-square w-full rounded-lg object-cover" />
-					<span class="mt-5 block font-mono text-xs tracking-wider text-teal-300 uppercase">Applied AI · WorkOS</span><h3 class="mt-3 text-white"><a href="https://zackproser.com" class="text-white underline decoration-teal-300 decoration-1 underline-offset-4">Zack Proser</a></h3><p class="mt-3 text-white/70">Full-stack engineer, writer, trainer, and applied-AI practitioner with fifteen years across the stack.</p>
-				</article>
-				<article>
-					<Image src={cannariatoPhoto} alt="Nick Cannariato" width={460} height={460} class="aspect-square w-full rounded-lg object-cover" />
-					<span class="mt-5 block font-mono text-xs tracking-wider text-teal-300 uppercase">Solutions · WorkOS</span><h3 class="mt-3 text-white"><a href="https://birdcar.dev" class="text-white underline decoration-teal-300 decoration-1 underline-offset-4">Nick Cannariato</a></h3><p class="mt-3 text-white/70">Senior solutions engineer with deep experience in developer tools and enterprise adoption.</p>
-				</article>
+		<section id="advisory" class="split">
+			<div>
+				<h2 class="section-title">Technical <span class="text-accent">advisory.</span></h2>
+				<p>For founders building developer tools, coding agent workflows, or testing infrastructure.</p>
 			</div>
-		</div>
-	</section>
+			<div>
+				<h3>Where did I get stuck?</h3>
+				<p>I’ll try your tool on a real task and walk you through what happened. Where I reached for the docs. What the agent misunderstood. The part where I almost gave up.</p>
+				<p>Send a public link, your company’s stage, and one question. I’ll check for conflicts before we schedule anything.</p>
+				<a href={inquiry('Technical advisory inquiry')} class="btn btn-primary mt-6">Tell me about your tool →</a>
+			</div>
+		</section>
+		<section id="business" class="split">
+			<div>
+				<h2 class="section-title">{metadata.business}</h2>
+				<p>My independent work is limited to non-competing projects. That excludes authentication, identity, SSO, directory sync, agent auth, and secrets management.</p>
+			</div>
+			<div>
+				<h3>Vendor information</h3>
+				<p>If your purchasing team needs information about an engagement, email me the requirements. Please don’t include sensitive documents.</p>
+				<a href={inquiry('Typed Void vendor inquiry')} class="btn mt-6">Request vendor information →</a>
+			</div>
+		</section>
+	</div>
+</Base>
 
-	<section class="mx-auto max-w-4xl px-5 py-24 text-center md:px-8">
-		<h2 class="text-5xl md:text-7xl">Ready to scope the room?</h2>
-		<p class="mx-auto mt-6 max-w-[55ch] text-lg text-ink-soft">Share your headcount, team mix, timing, and what has already been rolled out. The shared crew will take it from there.</p>
-		<a href={bookingUrl} class="btn btn-primary mt-8" target="_blank" rel="noopener">Book a 30-minute scoping call →</a>
-	</section>
-</BaseLayout>
+<script>
+	function setupExercise() {
+		const button = document.querySelector<HTMLButtonElement>('#exercise-step');
+		const result = document.getElementById('exercise-result');
+		if (!button || !result || !button.hidden) return;
+
+		// Both explanations remain readable without JavaScript.
+		const steps = Array.from(result.querySelectorAll('p'));
+		const labels = ['Test three spaces →', 'Trim the input and retest →', 'Try again'];
+		let step = 0;
+		steps.forEach(p => p.hidden = true);
+		button.hidden = false;
+		button.addEventListener('click', () => {
+			step = (step + 1) % labels.length;
+			steps.forEach((p, index) => p.hidden = index >= step);
+			button.textContent = labels[step]!;
+		});
+	}
+	document.addEventListener('astro:page-load', setupExercise);
+</script>
+
+<style>
+	.split {
+		display: grid;
+		gap: 2rem;
+		padding-block: clamp(3rem, 6vw, 5rem);
+	}
+	.split + .split { border-top: 1px solid var(--color-line); }
+	.split p { margin-top: 1rem; color: var(--color-ink-soft); line-height: 1.65; }
+	@media (min-width: 48rem) {
+		.split { grid-template-columns: 35% 58%; gap: 7%; }
+	}
+</style>

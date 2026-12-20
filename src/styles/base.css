@@ -1,15 +1,15 @@
-@import '@fontsource/atkinson-hyperlegible';
-@import '@fontsource/atkinson-hyperlegible/700.css';
-@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource/dm-sans/latin-400.css';
+@import '@fontsource/dm-sans/latin-700.css';
+@import '@fontsource/manrope/latin-700.css';
 @import '@fontsource-variable/jetbrains-mono';
 @import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
 @plugin '@tailwindcss/typography';
 
 @theme {
-	--font-sans: 'Atkinson Hyperlegible', system-ui, sans-serif;
-	--font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
-	--font-serif: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+	--font-sans: 'DM Sans', system-ui, sans-serif;
+	--font-display: 'Manrope', system-ui, sans-serif;
+	--font-serif: var(--font-display);
 	--font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
 	--text-xs: 0.75rem;
@@ -24,37 +24,39 @@
 	--text-6xl: 3.75rem;
 	--text-7xl: 4.5rem;
 
-	/* Field Evidence: cool paper, violet-black ink, two signal colors. */
-	--color-paper: oklch(0.975 0.008 300);
-	--color-paper-2: oklch(0.945 0.014 300);
-	--color-card: oklch(0.995 0.004 300);
-	--color-ink: oklch(0.22 0.025 294);
-	--color-ink-soft: oklch(0.45 0.025 294);
-	--color-ink-faint: oklch(0.52 0.025 294);
-	--color-line: oklch(0.84 0.02 294);
+	--color-paper: #f7f9fd;
+	--color-paper-2: #edf2fa;
+	--color-card: #fff;
+	--color-ink: #10213d;
+	--color-ink-soft: #41516b;
+	--color-ink-faint: #536580;
+	--color-line: #cdd7e7;
+	--color-accent: #1255c8;
+	--color-panel: #e5eeff;
 
-	--color-purple-50: #f6f2fb;
-	--color-purple-100: #e9e0f6;
-	--color-purple-200: #cfbcf2;
-	--color-purple-300: #a081d9;
-	--color-purple-400: #8662c7;
-	--color-purple-500: #724bb7;
-	--color-purple-600: #653cad;
-	--color-purple-700: #51279b;
-	--color-purple-800: #421987;
-	--color-purple-900: #34126f;
-	--color-purple-950: #240754;
-
-	--color-teal-50: #f0fcf9;
-	--color-teal-100: #c6f7e9;
-	--color-teal-200: #8eedd1;
-	--color-teal-300: #5fe3c0;
-	--color-teal-400: #2dcca7;
-	--color-teal-500: #17b897;
-	--color-teal-600: #079a82;
-	--color-teal-700: #048271;
-	--color-teal-800: #016457;
-	--color-teal-900: #004440;
+	/* Older article and utility templates use these two scale names. */
+	--color-purple-50: #eef5ff;
+	--color-purple-100: #e5eeff;
+	--color-purple-200: #bcd4ff;
+	--color-purple-300: #8fbaff;
+	--color-purple-400: #518df0;
+	--color-purple-500: #1454c4;
+	--color-purple-600: #1049ab;
+	--color-purple-700: #103c8e;
+	--color-purple-800: #102f67;
+	--color-purple-900: #102751;
+	--color-purple-950: #0c1930;
+	--color-teal-50: #eef5ff;
+	--color-teal-100: #e5eeff;
+	--color-teal-200: #bcd4ff;
+	--color-teal-300: #8fbaff;
+	--color-teal-400: #518df0;
+	--color-teal-500: #1454c4;
+	--color-teal-600: #1049ab;
+	--color-teal-700: #103c8e;
+	--color-teal-800: #102f67;
+	--color-teal-900: #102751;
+	--color-teal-950: #0c1930;
 
 	--color-white: #fff;
 	--color-transparent: transparent;
@@ -83,20 +85,22 @@
 
 @layer base {
 	:root.dark {
-		--color-paper: oklch(0.165 0.02 294);
-		--color-paper-2: oklch(0.205 0.026 294);
-		--color-card: oklch(0.225 0.026 294);
-		--color-ink: oklch(0.95 0.01 300);
-		--color-ink-soft: oklch(0.77 0.018 294);
-		--color-ink-faint: oklch(0.68 0.018 294);
-		--color-line: oklch(0.34 0.026 294);
+		--color-paper: #0c1421;
+		--color-paper-2: #122038;
+		--color-card: #172439;
+		--color-ink: #eff5ff;
+		--color-ink-soft: #bdcce3;
+		--color-ink-faint: #a3b5d0;
+		--color-line: #334661;
+		--color-accent: #8fbaff;
+		--color-panel: #172d4e;
 	}
 
 	*, ::before, ::after, ::backdrop, ::file-selector-button { border-color: var(--color-line, currentColor); }
-	html { scroll-behavior: smooth; }
+	html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 	body { margin: 0; background: var(--color-paper); color: var(--color-ink); text-rendering: optimizeLegibility; }
 	::selection { background: color-mix(in oklch, var(--color-purple-500) 32%, transparent); color: var(--color-ink); }
-	:focus-visible { outline: 2px solid var(--color-teal-500); outline-offset: 4px; }
+	:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
 	h1,h2,h3,h4,h5,h6 { font-family: var(--font-display); letter-spacing: -0.035em; text-wrap: balance; overflow-wrap: anywhere; }
 	h1 { @apply text-5xl leading-[0.95] font-extrabold; }
 	h2 { @apply text-4xl leading-[1] font-extrabold; }
@@ -109,7 +113,7 @@
 }
 
 @layer components {
-	.btn { display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:44px;padding:.72rem 1.1rem;border:1px solid var(--color-line);border-radius:.35rem;background:var(--color-card);color:var(--color-ink);font-family:var(--font-sans);font-size:.92rem;font-weight:750;line-height:1;text-decoration:none;transition:transform .18s cubic-bezier(.16,1,.3,1),border-color .18s,background .18s,color .18s; }
+	.btn { display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:44px;padding:.72rem 1.1rem;border:1px solid var(--color-line);border-radius:.5rem;background:var(--color-card);color:var(--color-ink);font-family:var(--font-sans);font-size:.92rem;font-weight:750;line-height:1;text-decoration:none;transition:transform .18s cubic-bezier(.16,1,.3,1),border-color .18s,background .18s,color .18s; }
 	.btn:hover { transform:translateY(-2px);border-color:var(--color-purple-500); }
 	.btn:active { transform:translateY(0); }
 	.btn-primary { background:var(--color-purple-500);border-color:var(--color-purple-500);color:#fff; }
@@ -122,7 +126,11 @@
 	.nav-underline::after { content:'';position:absolute;left:0;right:0;bottom:-.35rem;height:1px;background:var(--color-teal-500);transform:scaleX(0);transform-origin:left;transition:transform .2s cubic-bezier(.16,1,.3,1); }
 	.nav-underline:hover::after,.nav-underline.active::after { transform:scaleX(1); }
 	.signal-rule { height:1px;background:linear-gradient(90deg,var(--color-teal-500),var(--color-purple-500),transparent); }
-	.evidence-label { font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--color-ink-faint); }
+	.evidence-label { font-size: .8125rem; font-weight: 700; color: var(--color-accent); }
+	.wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+	.section-title { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.08; letter-spacing: -.055em; }
+	.text-link { color: var(--color-accent); font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+	.text-link:hover { text-decoration-thickness: 2px; }
 }
 
 @keyframes trace-in { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

@@ -1,11 +1,72 @@
 [
 	{
+		"id": "riker",
+		"name": "Riker",
+		"description": "I wanted to say “take it from here” and get back to what I was doing. Riker hands the work to a coding agent, checks the result, and comes back when it needs a decision.",
+		"url": "https://riker.sh/",
+		"roles": ["Developer"],
+		"highlights": [],
+		"keywords": ["Developer tools"],
+		"status": "active",
+		"featured": true,
+		"entity": "WorkOS",
+		"story": "/posts/riker"
+	},
+	{
+		"id": "secondlook",
+		"name": "secondlook",
+		"description": "A code reviewer that checks its own work. Three reviewers read the diff, then the blockers get a second look.",
+		"url": "https://github.com/nicknisi/secondlook",
+		"roles": ["Maintainer"],
+		"highlights": [],
+		"keywords": ["Developer tools"],
+		"status": "active",
+		"featured": true,
+		"icon": "mdi:eye-outline"
+	},
+	{
+		"id": "sessions",
+		"name": "sessions",
+		"description": "I knew I’d solved this before. I just couldn’t remember which agent I was talking to. Now I can search them all.",
+		"url": "https://github.com/nicknisi/sessions",
+		"roles": ["Maintainer"],
+		"highlights": [],
+		"keywords": ["Developer tools"],
+		"status": "active",
+		"featured": true,
+		"icon": "mdi:message-text-outline"
+	},
+	{
+		"id": "karen",
+		"name": "karen",
+		"description": "The agent says the tests pass. Did it run them after the last edit? Karen checks.",
+		"url": "https://github.com/nicknisi/karen",
+		"roles": ["Maintainer"],
+		"highlights": [],
+		"keywords": ["Developer tools"],
+		"status": "active",
+		"featured": true,
+		"icon": "mdi:receipt-text-outline"
+	},
+	{
+		"id": "pi-extensions",
+		"name": "Pi extensions",
+		"description": "Little things I keep adding to my coding agent, from a better composer to a way to ask a question on the side.",
+		"url": "https://github.com/nicknisi/pi-extensions",
+		"roles": ["Maintainer"],
+		"highlights": [],
+		"keywords": ["Developer tools"],
+		"status": "active",
+		"featured": true,
+		"icon": "mdi:puzzle-outline"
+	},
+	{
 		"id": "js-party",
 		"name": "JS Party",
 		"image": "@/assets/resume/jsparty.png",
 		"startDate": "2018-04-06",
 		"description": "A weekly celebration of JavaScript and the web.",
-		"highlights": ["Panelist from 2018 through present"],
+		"highlights": ["Former panelist and co-host"],
 		"keywords": ["JavaScript", "TypeScript", "Community", "Podcast"],
 		"url": "https://jsparty.fm",
 		"roles": ["Panelist"],
@@ -15,7 +76,7 @@
 		"promote": true
 	},
 	{
-		"slug": "nebraskajs",
+		"id": "nebraskajs",
 		"name": "NebraskaJS",
 		"image": "@/assets/resume/nebraskajs.svg",
 		"description": "A community of JavaScript developers in Nebraska.",
@@ -26,7 +87,7 @@
 		"type": "meetup",
 		"entity": "NebraskaJS",
 		"startDate": "2012-01-01",
-		"status": "active",
+		"status": "ongoing",
 		"promote": true
 	},
 	{
@@ -96,8 +157,10 @@
 	},
 	{
 		"id": "dotfiles",
-		"name": "nicknisi dotfiles",
-		"description": "A collection of configuration files for my development environment.",
+		"name": "dotfiles",
+		"description": "My actual Neovim, zsh, and tmux setup. Someday I’ll be done configuring it. Today is not that day.",
+		"icon": "mdi:console",
+		"featured": true,
 		"highlights": ["Maintainer of a popular dotfiles repository with more than 3,000 stars on GitHub"],
 		"keywords": ["Vim", "Neovim", "tmux", "Zsh", "Bash", "Lua", "Open Source"],
 		"url": "https://github.com/nicknisi/dotfiles",
@@ -105,7 +168,7 @@
 		"type": "open source",
 		"entity": "Open Source",
 		"startDate": "2012-04-11",
-		"status": "active",
+		"status": "ongoing",
 		"promote": true
 	},
 	{
@@ -129,7 +192,7 @@
 		"startDate": "2018-01-01",
 		"endDate": "2022-12-31",
 		"description": "A single day, single track conference highlighting TypeScript and the TypeScript community.",
-		"highlights": ["Emcee from 2018 through present"],
+		"highlights": ["Emcee from 2018 through 2022"],
 		"keywords": ["JavaScript", "TypeScript", "Community", "Conference"],
 		"url": "https://nicknisi.com/tsconf",
 		"roles": ["Emcee"],

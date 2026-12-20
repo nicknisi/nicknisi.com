@@ -1,81 +1,85 @@
 ---
-import BaseLayout from '../layouts/Base.astro';
-import Posts from '@/components/sections/Posts.astro';
-import Appearances from '@/components/sections/Appearances.astro';
-import { getAsset } from '@/utils/image.js';
+import Base from '@/layouts/Base.astro';
+import Workbench from '@/components/Workbench.astro';
+import Projects from '@/components/sections/Projects.astro';
+import { getPosts, toReadableDate } from '@/utils/common';
 import { Image } from 'astro:assets';
+import stage from '@/assets/posts/fruit-fly-on-stage.jpg';
+import portrait from '@/assets/profile.jpg';
+import { getEntry } from 'astro:content';
 
-const workshopImage = await getAsset('posts/nick-presenting-workos-claude-skills.jpg');
-const evidence = [
-	{ label: 'Build', title: 'DX / AI at WorkOS', body: 'Internal systems and harnesses other teams build on.', href: '/about' },
-	{ label: 'Teach', title: 'Hands-on workshops', body: 'Move teams from AI experiments to repeatable practice.', href: '/workshops', active: true },
-	{ label: 'Write', title: 'Field notes', body: 'AI tooling, workflows, TypeScript, and software craft.', href: '/posts' },
-	{ label: 'Speak', title: 'Long-running practice', body: 'From JavaScript and tooling to AI-native engineering.', href: '/speaking' },
-];
+const talk = await getEntry('appearances', 'are-you-smarter-than-a-fruit-fly');
+const posts = (await getPosts()).filter(post => !['fruit-fly-code-review', 'riker'].includes(post.id)).slice(0, 3);
 ---
 
-<BaseLayout
-	title="AI-native developer experience"
-	description="Nick Nisi builds the systems and teaches the practices that help technical teams work differently with AI."
-	fullWidth
->
-	<section data-surface="homepage-authority" class="mx-auto max-w-7xl px-5 pt-7 md:px-8 md:pt-12">
-		<div class="overflow-hidden border-y border-line bg-card lg:border lg:border-x-line">
-			<div class="grid min-h-[min(720px,calc(100vh-112px))] lg:grid-cols-[.9fr_1.1fr]">
-				<div class="relative min-h-[290px] overflow-hidden border-b border-line sm:min-h-[360px] lg:min-h-0 lg:border-r lg:border-b-0">
-					<Image src={workshopImage} alt="Nick Nisi presenting Claude Skills at a WorkOS company onsite in San Francisco" width={1300} height={1100} quality="max" class="absolute inset-0 h-full w-full object-cover object-[55%_31%]" />
-					<div class="absolute inset-0 bg-gradient-to-t from-purple-950/50 via-transparent to-transparent"></div>
-					<div class="absolute right-5 bottom-5 left-5 flex items-end justify-between gap-4 text-white">
-						<p class="max-w-[32ch] text-sm font-bold">Presenting Claude Skills at a WorkOS company onsite</p>
-						<span class="font-mono text-xs tracking-wider uppercase">San Francisco · 2025</span>
-					</div>
-				</div>
-
-				<div class="flex flex-col px-6 py-7 md:px-12 md:py-14 lg:px-16 lg:py-16">
-					<h1 class="max-w-[9ch] text-[clamp(3.65rem,8vw,8rem)] leading-[.82] tracking-[-.045em]">
-						AI-native DX. <span class="text-teal-600 dark:text-teal-400">In practice.</span>
-					</h1>
-					<p class="mt-5 max-w-[48ch] text-base leading-relaxed text-ink-soft md:mt-8 md:text-xl">
-						I build the systems and teach the workflows that help technical teams turn AI from an experiment into how work gets done.
-					</p>
-					<div class="mt-5 flex flex-wrap gap-3 md:mt-8">
-						<a href="/workshops" class="btn btn-primary">Explore workshops →</a>
-						<a href="/about" class="btn btn-ghost">About Nick</a>
-					</div>
-
-					<div class="mt-auto grid grid-cols-1 border-t border-line pt-5 sm:grid-cols-2">
-						{
-							evidence.map((item) => (
-								<a href={item.href} class:list={['group relative border-b border-line py-4 pr-5 pl-7 text-ink no-underline sm:odd:border-r sm:nth-last-[-n+2]:border-b-0', item.active && 'bg-purple-50 dark:bg-purple-950/25']}>
-									<span class:list={['absolute top-[1.65rem] left-0 h-px w-4', item.active ? 'bg-purple-500' : 'bg-teal-500']}></span>
-									<span class="evidence-label">{item.label}</span>
-									<strong class="mt-1 block text-sm">{item.title}</strong>
-									<span class="mt-1 block text-xs leading-relaxed text-ink-soft">{item.body}</span>
-								</a>
-							))
-						}
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section class="mx-auto grid max-w-7xl gap-10 px-5 py-24 md:px-8 lg:grid-cols-[.72fr_1.28fr] lg:gap-20">
+<Base title="Developer tools, writing and talks" description="I build developer tools and teach teams how to work with coding agents. I’m also still tweaking my Vim config." fullWidth>
+	<section class="wrap grid items-center gap-6 py-8 md:grid-cols-[1.2fr_1fr] md:py-12">
 		<div>
-			<h2 class="max-w-[10ch] text-5xl md:text-6xl">Work from the field.</h2>
-			<p class="mt-5 max-w-[42ch] text-lg text-ink-soft">Notes from building with AI daily, designing the systems around it, and teaching teams what survives contact with real work.</p>
-			<a href="/posts" class="mt-7 inline-flex font-bold text-purple-600 underline decoration-teal-500 decoration-1 dark:text-purple-300">Browse all writing →</a>
+			<h1 class="text-[clamp(2.15rem,5.5vw,4.9rem)] leading-[1.1] tracking-[-.06em]">Hey, I’m <span class="text-accent">Nick Nisi.</span></h1>
+			<p class="mt-4 max-w-[42ch] text-lg leading-relaxed tracking-tight text-pretty text-ink-soft lg:text-[1.4rem]">
+				I build developer tools and teach teams how to work with coding agents. I’m also still tweaking my Vim config.
+			</p>
+			<div class="mt-7 flex flex-wrap items-center gap-5">
+				<a href="/workshops" class="btn btn-primary">Explore workshops →</a>
+				<a href="#projects" class="text-link text-sm">See the projects ↓</a>
+			</div>
 		</div>
-		<div><Posts limit={6} /></div>
+		<div class="order-first mx-auto w-full max-w-xs md:order-last md:max-w-none"><Workbench /></div>
 	</section>
 
-	<section class="border-y border-line bg-paper-2">
-		<div class="mx-auto max-w-7xl px-5 py-24 md:px-8">
-			<div class="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-				<div><h2 class="text-5xl md:text-6xl">On stage and in the room.</h2><p class="mt-4 max-w-[58ch] text-lg text-ink-soft">Talks, workshops, and live demonstrations from a long-running public practice.</p></div>
-				<a href="/speaking" class="font-bold text-purple-600 dark:text-purple-300">All appearances →</a>
+	<section class="wrap border-t border-line py-10 md:pb-20" id="projects">
+		<h2 class="section-title mb-7">What I’m <span class="text-accent">building.</span></h2>
+		<Projects featured />
+	</section>
+
+	{talk?.data.instances[0]?.url && talk.data.detailsUrl && (
+		<section class="border-y border-line bg-paper-2">
+			<div class="wrap grid items-center gap-8 py-12 md:grid-cols-[1.12fr_1fr] md:gap-16 md:py-20">
+				<a href={talk.data.instances[0].url} class="group relative overflow-hidden rounded-lg">
+					<Image src={stage} alt="Speaking at AI Engineer New York" width={1120} height={700} class="aspect-[8/5] w-full object-cover object-[center_23%]" />
+					<span class="absolute bottom-4 left-4 rounded-md bg-slate-950/90 px-4 py-3 text-sm font-bold text-white group-hover:bg-blue-800">▶ Watch on YouTube ↗</span>
+				</a>
+				<div>
+					<p class="evidence-label">AI Engineer · New York · October 2026</p>
+					<h2 class="section-title my-4">I made a fruit fly review my code.</h2>
+					<p class="text-lg text-ink-soft">I taught a simulated fruit fly to review pull requests. Then I asked a room full of engineers to try to beat it.</p>
+					<div class="mt-6 flex flex-wrap gap-6">
+						<a class="text-link" href={talk.data.detailsUrl}>Slides, demo &amp; code →</a>
+						<a class="text-link" href="/speaking">More talks →</a>
+					</div>
+				</div>
 			</div>
-			<Appearances promoted limit={3} />
+		</section>
+	)}
+
+	<section class="wrap grid gap-8 py-12 md:grid-cols-[1fr_1.7fr] md:gap-16 md:py-20">
+		<div>
+			<h2 class="section-title">Field notes.</h2>
+			<p class="my-5 text-lg text-ink-soft">Things I’ve tried, usually with more detail than anyone asked for.</p>
+			<a class="text-link" href="/posts">All writing →</a>
+		</div>
+		<div class="divide-y divide-line border-y border-line">
+			{posts.map(({ id, data }) => (
+				<a href={data.external ?? `/posts/${id}`} class="group block py-6">
+					<span class="evidence-label">{toReadableDate(data.pubDate)} · {data.tags[0]}</span>
+					<h3 class="mt-2 group-hover:underline">{data.title} {data.external ? '↗' : '→'}</h3>
+				</a>
+			))}
 		</div>
 	</section>
-</BaseLayout>
+
+	<section class="border-t border-line bg-paper-2">
+		<div class="wrap grid max-w-4xl items-center gap-8 py-12 md:grid-cols-[1fr_2.4fr] md:gap-16 md:py-20">
+			<Image src={portrait} alt="Nick Nisi" width={500} height={500} class="aspect-square w-32 rounded-full object-cover md:w-full" />
+			<div>
+				<h2 class="section-title">Back in Omaha.</h2>
+				<p class="mt-5 text-lg text-ink-soft">I’m an engineering manager, dad of two, and organizer of NebraskaJS. You might remember me from JS Party or NEJS Conf.</p>
+				<p class="mt-4 text-lg text-ink-soft">I’ve also officiated a few weddings. Turns out conference emceeing transfers surprisingly well.</p>
+				<div class="mt-6 flex flex-wrap gap-6">
+					<a href="/about" class="text-link">Full bio &amp; press kit →</a>
+					<a href="/workshops/#advisory" class="text-link">Technical advisory →</a>
+				</div>
+			</div>
+		</div>
+	</section>
+</Base>

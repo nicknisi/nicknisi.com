@@ -29,7 +29,7 @@ Visitors arrive through articles, talks, referrals, conference appearances, work
 - Preserve existing public URLs and the Astro content archive.
 - Maintain high-quality responsive behavior and readable light and dark modes.
 - The primary homepage action is to explore workshops.
-- Create a Nick-centered workshop page that accurately presents his role in the shared Claude workshop collaboration and routes qualified visitors to the agreed shared booking flow.
+- Keep workshop scope and independent inquiries on `/workshops`. Attribute past joint teaching by event; do not imply current shared delivery, reuse employer materials as sales collateral, or route speaking invitations through workshop intake.
 - Typed Void LLC is the legal/business vehicle, not a competing public brand.
 - Keep wedding officiating as a small personal detail, not prominent positioning.
 - JS Party and Dysfunctional are past work, not current commitments.
@@ -41,7 +41,7 @@ Visitors arrive through articles, talks, referrals, conference appearances, work
 - The public brand is Nick Nisi.
 - Nick’s little pixel-art “beef guy” (`src/assets/beef_nick.png`) is a retained signature brand mark. It should appear deliberately without competing with real photography or professional authority.
 - The voice is direct, technically credible, warm, playful, and opinionated without hype.
-- Preserve the recognizable purple and teal/green lineage of Nick’s earlier identity, but the redesign may reinterpret it through Impeccable’s direction process.
+- Use Workbench’s cobalt accents, dark ink, pixel illustrations, and first-person writing. Keep employer projects clearly attributed and separate from independent services.
 - The site must feel specifically authored for Nick, not like a generic AI company, developer portfolio template, or imitation of Zack Proser’s visual identity.
 - Avoid mint-green dominance and background patterns that compromise readability.
 - Light and dark themes must both feel intentionally designed.
@@ -50,7 +50,7 @@ Visitors arrive through articles, talks, referrals, conference appearances, work
 
 - A substantial archive of technical writing in `src/content/posts/`.
 - Speaking history and structured appearance data in `src/content/data/speaking.json` and `src/pages/speaking/`.
-- Current AI-native engineering workshop material in `src/pages/ai-engineering.astro`.
+- Workshop material in `src/pages/workshops.astro` and the project archive in `src/content/data/projects.json`.
 - Photography and event imagery in `src/assets/`, including recent AI Engineering conference and workshop material.
 - Public workshop collaboration evidence on Zack Proser’s Claude workshops page, where Nick is presented as an EM in DX/AI at WorkOS, staff engineer, AI practitioner, and co-instructor at AIE New York and London.
 - Current role, biography, project, and social data in `src/data/metadata.json`, `src/pages/about.astro`, and related content collections.

@@ -70,6 +70,8 @@ components:
 
 # Design System: Nick Nisi
 
+**Current direction: Workbench.** The project-led homepage uses a single introduction, a pixel desk, selected work, a recorded talk, writing, and an Omaha bio. The original palette, typography, and photography-first composition below are historical. Use the Workbench tokens in `src/styles/base.css`: Manrope headings, DM Sans body, cobalt actions and light or dark ink. Keep thumbnails in the speaking archive and link to the full archives from each selection.
+
 ## Overview
 
 **Creative North Star: "The Single Event"**

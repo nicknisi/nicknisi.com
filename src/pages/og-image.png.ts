@@ -2,7 +2,7 @@ import { fieldOgNode, pngDataUri, renderOgResponse } from '@/utils/og';
 import type { APIRoute } from 'astro';
 import { type CollectionEntry } from 'astro:content';
 import { readFile } from 'node:fs/promises';
-import homepageImage from '@/assets/posts/nick-presenting-workos-claude-skills.jpg?buffer';
+import homepageImage from '@/assets/profile.jpg?buffer';
 
 interface Props { post?: CollectionEntry<'posts'>; }
 
@@ -29,8 +29,8 @@ export const GET: APIRoute<Props> = async ({ props }) => {
 	const hero = post ? await resolveHero(post.data.hero) : null;
 	const image = hero ?? (post ? null : await pngDataUri(homepageImage));
 	const node = fieldOgNode({
-		title: post?.data.title ?? 'AI-native DX. In practice.',
-		label: post ? 'Field note' : 'AI-native developer experience',
+		title: post?.data.title ?? 'Hey, I’m Nick Nisi.',
+		label: post ? 'Field note' : 'Developer tools',
 		detail: post ? String(post.data.pubDate.getFullYear()) : 'Nick Nisi',
 		...(image ? { image, imagePosition: post ? 'center' : '55% 31%' } : {}),
 	});
