@@ -20,8 +20,8 @@
 	},
 	"links": [
 		{
-			"title": "Beyond Done Workshop",
-			"url": "https://talks.workos.cloud/beyond-done",
+			"title": "Talks and recordings",
+			"url": "https://nicknisi.com/speaking/",
 			"icon": "mdi:microphone"
 		},
 		{
@@ -35,8 +35,8 @@
 			"icon": "mdi:twitter"
 		},
 		{
-			"title": "Meet with me",
-			"url": "https://cal.com/nicknisi/meet",
+			"title": "Team workshops and advisory",
+			"url": "https://nicknisi.com/workshops/",
 			"icon": "mdi:calendar"
 		},
 		{
@@ -50,18 +50,7 @@
 			"icon": "mdi:console"
 		}
 	],
-	"ventures": [
-		{
-			"name": "Typed Void LLC",
-			"url": "https://sideeffects.dev",
-			"tagline": "Fractional CTO, contracting & training, with John Christopher"
-		},
-		{
-			"name": "Side Effects LLC",
-			"url": "https://sideeffects.dev",
-			"tagline": "Fractional CTO, contracting & training, with John Christopher"
-		}
-	],
+	"business": "Typed Void LLC",
 	"podcast": [
 		{
 			"name": "Software Engineering Daily",

@@ -52,7 +52,7 @@ const projects = defineCollection({
 		z.object({
 			name: z.string(),
 			image: image().optional(),
-			startDate: z.string().date(),
+			startDate: z.string().date().optional(),
 			endDate: z.optional(z.string().date()),
 			description: z.optional(z.string()),
 			url: z.url(),
@@ -61,7 +61,10 @@ const projects = defineCollection({
 			highlights: z.array(z.string()),
 			keywords: z.array(z.string()),
 			promote: z.boolean().optional(),
-			status: z.enum(['active', 'inactive']),
+			status: z.enum(['active', 'ongoing', 'inactive']),
+			featured: z.boolean().optional(),
+			icon: z.string().optional(),
+			story: z.string().optional(),
 		}),
 });
 

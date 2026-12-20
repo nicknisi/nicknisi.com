@@ -1,10 +1,29 @@
 ---
 import Project from '@/components/cards/Project.astro';
 import { getCollection } from 'astro:content';
-interface Props { limit?: number; promoted?: boolean; }
-const { limit, promoted } = Astro.props;
-let projects = await getCollection('projects');
-if (promoted) projects = projects.filter(project=>project.data.promote).slice(0,limit);
-else if (limit) projects = projects.slice(0,limit);
+
+interface Props { featured?: boolean }
+const { featured = false } = Astro.props;
+const projects = await getCollection('projects');
+const groups = featured
+	? [{ title: 'On GitHub', items: projects.filter(p => p.data.featured && p.id !== 'riker') }]
+	: [
+		{ title: 'Currently building', items: projects.filter(p => p.data.status === 'active') },
+		{ title: 'Long-running projects', items: projects.filter(p => p.data.status === 'ongoing') },
+		{ title: 'Past projects', items: projects.filter(p => p.data.status === 'inactive') },
+	];
+const riker = projects.find(p => p.id === 'riker' && p.data.featured);
 ---
-<div class="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3">{projects.map(project=><Project project={project} />)}</div>
+
+{featured && riker && <Project project={riker} />}
+{groups.map(({ title, items }) => (
+	<section class="mt-12">
+		<div class="mb-5 flex flex-wrap items-baseline justify-between gap-3">
+			<h2 class="text-3xl">{title}</h2>
+			{featured && <a class="text-link" href="/projects">All projects →</a>}
+		</div>
+		<div class="grid gap-x-14 sm:grid-cols-2">
+			{items.map(project => <Project project={project} />)}
+		</div>
+	</section>
+))}

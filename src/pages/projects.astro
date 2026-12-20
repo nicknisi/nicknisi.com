@@ -1,0 +1,13 @@
+---
+import Base from '@/layouts/Base.astro';
+import Projects from '@/components/sections/Projects.astro';
+---
+
+<Base title="Projects" description="Developer tools I’m building, my dotfiles, and projects from my years in the JavaScript community." fullWidth>
+	<div class="wrap py-12 md:py-20">
+		<h1 class="section-title">Projects</h1>
+		<p class="mt-5 max-w-[54ch] text-lg text-ink-soft">Mostly things I wanted to use that didn’t quite exist the way I wanted them to.</p>
+		<a href="https://github.com/nicknisi?tab=repositories" class="text-link mt-4 inline-block">All my repositories on GitHub ↗</a>
+		<Projects />
+	</div>
+</Base>

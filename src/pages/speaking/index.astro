@@ -1,14 +1,31 @@
 ---
-import PageLayout from '@/layouts/Page.astro';
+import Base from '@/layouts/Base.astro';
 import Appearances from '@/components/sections/Appearances.astro';
+import { Image } from 'astro:assets';
+import stage from '@/assets/posts/fruit-fly-on-stage.jpg';
+import metadata from '@/data/metadata.json';
 ---
 
-<PageLayout title="Speaking & workshops">
-	<p class="mb-12 max-w-[58ch] text-xl leading-relaxed text-ink-soft">Technical talks, hands-on workshops, panels, and live demonstrations from a long-running public practice—now focused on AI-native developer experience and the systems around it.</p>
-	<Appearances limit={9} />
-	<section class="mt-20 border-t border-line pt-10">
-		<h2 class="max-w-[12ch] text-4xl md:text-6xl">Bring the practice into the room.</h2>
-		<p class="mt-5 max-w-[58ch] text-lg text-ink-soft">Looking for an organization-wide workshop? Start with the workshop format. Planning a conference or technical event? Email me directly.</p>
-		<div class="mt-7 flex flex-wrap gap-3"><a href="/workshops" class="btn btn-primary">Explore workshops</a><a href="mailto:nick@nisi.org" class="btn btn-ghost">Invite Nick to speak</a></div>
-	</section>
-</PageLayout>
+<Base title="Speaking & workshops" description="Invite Nick Nisi to speak and explore recent conference talks, workshops and recordings." fullWidth>
+	<div class="wrap">
+		<section class="grid items-center gap-8 py-8 md:grid-cols-2 md:gap-14 md:py-14">
+			<div>
+				<h1 class="text-[clamp(3rem,6vw,5rem)] leading-[1.04] tracking-[-.06em]">Talks &amp; <span class="text-accent">workshops.</span></h1>
+				<p class="mt-5 text-xl text-ink-soft">Planning a conference or meetup? Tell me about your audience and what you’d like them to take home. I speak about developer tools, TypeScript, and AI.</p>
+				<div class="mt-7 flex flex-wrap gap-3">
+					<a href={`mailto:${metadata.author.email}?subject=Speaking%20invitation`} class="btn btn-primary">Invite me to speak →</a>
+					<a href="/about#press-kit" class="btn">Bio &amp; press kit</a>
+				</div>
+				<p class="mt-5 text-sm text-ink-soft">Planning an internal event? <a href="/workshops" class="text-link">Team workshops →</a></p>
+			</div>
+			<Image src={stage} alt="Nick speaking at AI Engineer New York in October 2026" width={1040} height={780} class="order-first aspect-video w-full rounded-lg object-cover object-top md:order-last md:aspect-[4/3]" />
+		</section>
+		<section class="border-t border-line py-12">
+			<div class="mb-8 flex flex-wrap items-baseline justify-between gap-4">
+				<h2 class="section-title">Recent appearances.</h2>
+				<a class="text-link" href="/speaking/all">Full speaking archive →</a>
+			</div>
+			<Appearances limit={9} />
+		</section>
+	</div>
+</Base>

@@ -41,3 +41,6 @@ jobs:
 
       - name: Build
         run: pnpm run build
+
+      - name: Check project, speaking, and workshop routes
+        run: node scripts/check-workbench.mjs

@@ -15,6 +15,7 @@ const TalkSchema = z.object({
 	title: z.string(),
 	type: TalkType,
 	thumbnail: z.string().optional(),
+	with: z.string().optional(),
 	description: z.string().optional(),
 	promote: z.boolean().optional(),
 	detailsUrl: z.string().optional(),

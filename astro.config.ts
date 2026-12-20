@@ -62,6 +62,7 @@ export default defineConfig({
 		// rename /talks to /speaking
 		'/talks': '/speaking',
 		'/ai-engineering': '/workshops',
+		'/ai-native-engineer': '/workshops',
 	},
 
 	vite: {
