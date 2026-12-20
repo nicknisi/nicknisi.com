@@ -2,6 +2,7 @@
 import Base from '@/layouts/Base.astro';
 import metadata from '@/data/metadata.json';
 
+const bookingUrl = 'https://cal.com/nicknisi/meet';
 const inquiry = (subject: string) => `mailto:${metadata.author.email}?subject=${encodeURIComponent(subject)}`;
 const agenda = [
 	['Pick a change', 'Bring a pull request that took too many rounds of review. Which part did you have to check by hand? What did the agent miss?'],
@@ -46,13 +47,16 @@ const agenda = [
 		<section class="split" id="sprints">
 			<div>
 				<h2 class="section-title">Work with your team.</h2>
-				<p>Tell me about your team, your tools, and where the last review got stuck. We can discuss scope, timing, and fees before you commit. No private code needed.</p>
-				<a href={inquiry('Team workshop inquiry')} class="btn btn-primary mt-6">Ask about a workshop →</a>
+				<p>Tell me about your team, your tools, and where the last review got stuck. We’ll align on scope, timing, and fit before you commit. No private code needed.</p>
+				<a href={bookingUrl} target="_blank" rel="noopener" class="btn btn-primary mt-6">Book a scoping call →</a>
+				<p class="text-sm">Or <a class="text-link" href={inquiry('Team workshop inquiry')}>email me directly</a>.</p>
 			</div>
 			<div>
 				<h3>One day together</h3>
+				<span class="evidence-label mt-1.5 block">Typical fee · $10k-$15k</span>
 				<p>Bring a recurring task and an example you’re allowed to share. We’ll compare how people approach it, then turn what works into a team convention and a check you can run again.</p>
 				<h3 class="mt-8 border-t border-line pt-8">A deeper sprint</h3>
+				<span class="evidence-label mt-1.5 block">Typical fee · $25k-$35k</span>
 				<p>For a bigger review bottleneck, we can scope two weeks with one team on one repo. Look at recent rework, try a different workflow on real tickets, and put useful checks in CI. Then compare what changed and what didn’t.</p>
 			</div>
 		</section>
@@ -72,12 +76,14 @@ const agenda = [
 			<div>
 				<h2 class="section-title">Technical <span class="text-accent">advisory.</span></h2>
 				<p>For founders building developer tools, coding agent workflows, or testing infrastructure.</p>
+				<p>Two slots per year, about two hours a month (FAST equity or monthly retainer).</p>
 			</div>
 			<div>
 				<h3>Where did I get stuck?</h3>
 				<p>I’ll try your tool on a real task and walk you through what happened. Where I reached for the docs. What the agent misunderstood. The part where I almost gave up.</p>
-				<p>Send a public link, your company’s stage, and one question. I’ll check for conflicts before we schedule anything.</p>
-				<a href={inquiry('Technical advisory inquiry')} class="btn btn-primary mt-6">Tell me about your tool →</a>
+				<p>Share a public link, your company’s stage, and one question. I’ll confirm there are no conflicts before we meet.</p>
+				<a href={bookingUrl} target="_blank" rel="noopener" class="btn btn-primary mt-6">Book an advisory intro →</a>
+				<p class="text-sm">Or <a class="text-link" href={inquiry('Technical advisory inquiry')}>email me your tool and stage first</a>.</p>
 			</div>
 		</section>
 		<section id="business" class="split">

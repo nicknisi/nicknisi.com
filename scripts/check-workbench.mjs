@@ -17,9 +17,11 @@ for (const project of projects) {
 	if (project.featured) assert.ok(home.includes(link), `Missing homepage project: ${project.name}`);
 }
 assert.match(home, /href="\/projects"/);
+assert.match(home, /engineering manager/i);
 assert.match(home, /Built at WorkOS/);
 assert.match(home, /href="https:\/\/www.youtube.com\/watch\?/);
 assert.match(main('about'), /nick-presenting-workos-claude-skills/);
+assert.match(main('about'), /href="https:\/\/x\.com\/nicknisi"/);
 assert.doesNotMatch(home, /nick-presenting-workos-claude-skills/);
 
 const speaking = main('speaking');
@@ -32,6 +34,10 @@ const workshops = main('workshops');
 for (const id of ['sprints', 'how-it-runs', 'advisory', 'business']) {
 	assert.ok(workshops.includes(`id="${id}"`), `Missing workshop section: ${id}`);
 }
-assert.doesNotMatch(workshops, /WorkOS|shared crew|cal\.com|calendly\.com/i);
+assert.doesNotMatch(workshops, /WorkOS|shared crew|calendly\.com/i);
+assert.match(workshops, /href="https:\/\/cal\.com\/nicknisi\/meet"/);
+assert.match(workshops, /\$10k-\$15k/);
+assert.match(workshops, /\$25k-\$35k/);
+assert.match(workshops, /Two slots per year/);
 for (const legacy of ['ai-engineering', 'ai-native-engineer']) assert.match(page(legacy), /href="\/workshops"/);
 console.log(`Checked ${projects.length} projects, ${appearances.length} appearances, and workshop entry points.`);
