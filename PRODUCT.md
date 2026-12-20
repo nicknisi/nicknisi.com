@@ -34,7 +34,7 @@ Visitors arrive through articles, talks, referrals, conference appearances, work
 - Keep wedding officiating as a small personal detail, not prominent positioning.
 - JS Party and Dysfunctional are past work, not current commitments.
 - Weekly streaming is current supporting evidence, not the site’s central identity.
-- Do not invent clients, testimonials, engagement results, prices, availability, or other commercial claims.
+- Do not invent unapproved clients, testimonials, engagement results, or commercial claims beyond Nick’s confirmed workshop ranges and advisory terms.
 
 ## Brand Commitments
 
