@@ -1,8 +1,8 @@
-import { fieldOgNode, pngDataUri, renderOgResponse } from '@/utils/og';
+import { fieldOgNode, homepageOgNode, pngDataUri, renderOgResponse } from '@/utils/og';
 import type { APIRoute } from 'astro';
 import { type CollectionEntry } from 'astro:content';
 import { readFile } from 'node:fs/promises';
-import homepageImage from '@/assets/profile.jpg?buffer';
+import portraitImage from '@/assets/profile.jpg?buffer';
 
 interface Props { post?: CollectionEntry<'posts'>; }
 
@@ -24,15 +24,25 @@ const resolveHero=async(hero:unknown):Promise<string|null>=>{
 	try{return await pngDataUri(await readFile(resolveImagePath(src)));}catch{return null;}
 };
 
+const clampDescription = (value?: string): string | undefined => {
+	if (!value) return undefined;
+	const clean = value.trim();
+	return clean.length > 130 ? `${clean.slice(0, 127).trimEnd()}...` : clean;
+};
+
 export const GET: APIRoute<Props> = async ({ props }) => {
 	const post = props.post;
-	const hero = post ? await resolveHero(post.data.hero) : null;
-	const image = hero ?? (post ? null : await pngDataUri(homepageImage));
+	if (!post) {
+		return renderOgResponse(homepageOgNode(await pngDataUri(portraitImage)));
+	}
+	const hero = await resolveHero(post.data.hero);
+	const description = clampDescription(post.data.description);
 	const node = fieldOgNode({
-		title: post?.data.title ?? 'Hey, I’m Nick Nisi.',
-		label: post ? 'Field note' : 'Developer tools',
-		detail: post ? String(post.data.pubDate.getFullYear()) : 'Nick Nisi',
-		...(image ? { image, imagePosition: post ? 'center' : '55% 31%' } : {}),
+		title: post.data.title,
+		label: 'Field note',
+		detail: String(post.data.pubDate.getFullYear()),
+		...(description ? { description } : {}),
+		...(hero ? { image: hero, imagePosition: 'center' } : {}),
 	});
 	return renderOgResponse(node);
 };

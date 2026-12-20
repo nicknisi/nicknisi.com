@@ -4,13 +4,17 @@
 		"name": "WorkOS",
 		"image": "resume/workos.svg",
 		"remote": true,
-		"description": "A startup focused on user management and authentication for startups.",
+		"description": "Enterprise-ready authentication, identity, and developer infrastructure.",
 		"summary": "",
 		"location": "San Francisco, CA",
-		"position": "Developer Experience Engineer",
+		"position": "Engineering Manager, DX / AI",
 		"url": "https://workos.com",
 		"startDate": "2024-12-30",
-		"highlights": []
+		"highlights": [
+			"Lead Developer and Agent Experience (DAX) engineering across SDKs, CLI, MCP, docs, and framework integrations",
+			"Build internal agent harnesses, local emulators, and verification workflows that help teams ship reliably with coding agents",
+			"Partner across product, security, and engineering to ship developer-facing identity and workload-federation surfaces"
+		]
 	},
 	{
 		"id": "meta",
